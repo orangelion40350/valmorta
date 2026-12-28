@@ -88,7 +88,7 @@
 {
   // il pannello di condivisione del telefono, oppure il link copiato
   const invita = document.getElementById("invita"), esito = document.getElementById("statoInvita");
-  const dati = { title: "Valmorta", text: "Giochiamo a Valmorta? La demo è gratis, in LAN fino in quattro.", url: "https://orangelion40350.github.io/valmorta/" };
+  const dati = { title: "Valmorta", text: "Giochiamo a Valmorta? La demo è gratis, e si gioca insieme.", url: "https://orangelion40350.github.io/valmorta/" };
   invita.addEventListener("click", async () => {
     try {
       if (navigator.share) await navigator.share(dati);
