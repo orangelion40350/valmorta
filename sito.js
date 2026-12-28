@@ -84,3 +84,17 @@
   document.addEventListener("visibilitychange", muovi);
   addEventListener("resize", () => vede && !quieto && misura(), { passive: true });
 }
+
+{
+  // il pannello di condivisione del telefono, oppure il link copiato
+  const invita = document.getElementById("invita"), esito = document.getElementById("statoInvita");
+  const dati = { title: "Valmorta", text: "Giochiamo a Valmorta? La demo è gratis, in LAN fino in quattro.", url: "https://orangelion40350.github.io/valmorta/" };
+  invita.addEventListener("click", async () => {
+    try {
+      if (navigator.share) await navigator.share(dati);
+      else { await navigator.clipboard.writeText(dati.text + " " + dati.url); esito.textContent = "Link copiato: incollalo nella chat dei tuoi amici."; }
+    } catch (e) {
+      if (e.name !== "AbortError") esito.textContent = dati.url;
+    }
+  });
+}

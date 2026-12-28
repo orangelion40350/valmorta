@@ -196,3 +196,16 @@ footer a { display: inline-block; padding-block: 8px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #cenere { display: none; }
 }
+
+/* invito e pagina per la stampa */
+.invita { margin-top: 76px; text-align: center; }
+.invita .bottone { margin: 22px 0 12px; font-family: inherit; cursor: pointer; }
+.stampa { padding-top: 150px; }
+.stampa h2 { margin: 72px 0 24px; font-size: clamp(27px, 3vw, 38px); }
+.stampa h1 { margin: 0; font: 400 clamp(38px, 6vw, 72px)/1.15 var(--titoli); }
+.stampa > p { max-width: 42em; margin-top: 18px; }
+.stampa .azioni { margin-top: 32px; }
+.stampa dl { margin-top: 0; gap: 24px clamp(32px, 6vw, 96px); }
+.stampa dt { font-size: 20px; }
+.foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.foto img { width: 100%; height: 260px; object-fit: cover; }
