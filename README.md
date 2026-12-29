@@ -13,4 +13,6 @@ Gioco dark fantasy per Windows, in italiano e inglese (voci in italiano): una st
 
 Hai trovato un problema nella demo? [Segnalalo qui](https://github.com/orangelion40350/valmorta/issues).
 
+**[English page and free demo](https://orangelion40350.github.io/valmorta/en/)**
+
 *Italian indie dark fantasy game for Windows, with a free demo. Playable in English (Italian voices).*

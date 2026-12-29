@@ -1,16 +1,20 @@
+// le frasi scritte dallo script, nella lingua della pagina
+const EN = document.documentElement.lang === "en", D = (it, en) => EN ? en : it;
+const PAGINA = "https://orangelion40350.github.io/valmorta/" + (EN ? "en/" : "");
+
 {
   const demo = document.getElementById("demo"), compra = document.getElementById("compra"), stato = document.getElementById("statoCompra");
   demo.href = SITO.demo;
   if (SITO.negozio) {
     compra.href = SITO.negozio;
     compra.removeAttribute("aria-disabled");
-    compra.textContent = "Compra Valmorta";
-    stato.textContent = "Il pagamento avviene sul sito del negozio.";
+    compra.textContent = D("Compra Valmorta", "Buy Valmorta");
+    stato.textContent = D("Il pagamento avviene sul sito del negozio.", "Payment takes place on the store's website.");
   }
   const anno = new Date().getFullYear();
   if (anno > 2026) document.getElementById("anno").textContent = "2026-" + anno;
   document.querySelector(".trailer source").addEventListener("error", () => {
-    document.getElementById("statoTrailer").textContent = "Il trailer non si carica. Controlla la connessione e ricarica la pagina.";
+    document.getElementById("statoTrailer").textContent = D("Il trailer non si carica. Controlla la connessione e ricarica la pagina.", "The trailer won't load. Check your connection and reload the page.");
   });
 }
 
@@ -22,7 +26,7 @@
   // testata e voce attiva del menu
   new IntersectionObserver(([v]) => radice.classList.toggle("scesa", !v.isIntersecting), { rootMargin: "-90px 0px 0px" })
     .observe(document.querySelector(".titolo .azioni"));
-  const voci = new Map([...document.querySelectorAll("nav a")].map(a => [document.querySelector(a.hash), a]));
+  const voci = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [document.querySelector(a.hash), a]));
   const guida = new IntersectionObserver(l => l.forEach(v => {
     if (v.isIntersecting) voci.get(v.target).setAttribute("aria-current", "true");
     else voci.get(v.target).removeAttribute("aria-current");
@@ -89,14 +93,22 @@
 
 {
   // il pannello di condivisione del telefono, oppure il link copiato
-  const invita = document.getElementById("invita"), esito = document.getElementById("statoInvita");
-  const dati = { title: "Valmorta", text: "Giochiamo a Valmorta? La demo è gratis, e si gioca insieme.", url: "https://orangelion40350.github.io/valmorta/" };
-  invita.addEventListener("click", async () => {
+  const condividi = (bottone, esito, text, copiato) => bottone.addEventListener("click", async () => {
     try {
-      if (navigator.share) await navigator.share(dati);
-      else { await navigator.clipboard.writeText(dati.text + " " + dati.url); esito.textContent = "Link copiato: incollalo nella chat dei tuoi amici."; }
+      if (navigator.share) await navigator.share({ title: "Valmorta", text, url: PAGINA });
+      else { await navigator.clipboard.writeText(text + " " + PAGINA); esito.textContent = copiato; }
     } catch (e) {
-      if (e.name !== "AbortError") esito.textContent = "Il link non si è copiato. Eccolo: " + dati.url;
+      if (e.name !== "AbortError") esito.textContent = D("Il link non si è copiato. Eccolo: ", "The link was not copied. Here it is: ") + PAGINA;
     }
   });
+  const id = i => document.getElementById(i);
+  condividi(id("invita"), id("statoInvita"), D("Giochiamo a Valmorta? La demo è gratis, e si gioca insieme.", "Shall we play Valmorta? The demo is free, and we can play together."),
+    D("Link copiato: incollalo nella chat dei tuoi amici.", "Link copied: paste it in your friends' chat."));
+  condividi(id("alPc"), id("statoPc"), D("Demo gratis di Valmorta, da aprire sul PC:", "Free Valmorta demo, to open on my PC:"),
+    D("Link copiato: mandatelo per email o in chat, e aprilo dal PC.", "Link copied: send it to yourself by email or chat, then open it on your PC."));
+
+  // chi arriva da un telefono non puo' giocare li': gli si propone di portare il link sul computer
+  if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) id("telefono").hidden = false;
+  // chi non ha il browser in italiano trova subito la pagina inglese
+  if (!EN && !/^it\b/i.test(navigator.language || "it")) id("english").hidden = false;
 }

@@ -10,6 +10,9 @@
 <link rel="icon" href="media/icona.png">
 <meta name="theme-color" content="#060708">
 <link rel="canonical" href="https://orangelion40350.github.io/valmorta/">
+<link rel="alternate" hreflang="it" href="https://orangelion40350.github.io/valmorta/">
+<link rel="alternate" hreflang="en" href="https://orangelion40350.github.io/valmorta/en/">
+<link rel="alternate" hreflang="x-default" href="https://orangelion40350.github.io/valmorta/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Valmorta">
 <meta property="og:locale" content="it_IT">
@@ -37,6 +40,7 @@
     <a href="#trailer">Trailer</a>
     <a href="#storia">Storia</a>
     <a href="#mondo">Free World</a>
+    <a class="lingua" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
     <a class="pieno" href="#scarica">Scarica</a>
   </nav>
 </header>
@@ -56,6 +60,7 @@
     <p class="sotto">La Campana dei Senza Nome</p>
     <p class="legge">Ogni rintocco tiene lontani i morti per una notte. E cancella un nome.</p>
     <div class="azioni">
+      <a class="bottone" id="english" href="en/" lang="en" hreflang="en" hidden>Read this page in English</a>
       <a class="bottone" href="#scarica">Scarica la demo gratis</a>
       <a class="bottone vuoto" href="#trailer">Guarda il trailer</a>
     </div>
@@ -130,6 +135,11 @@
       </ul>
       <a class="bottone" id="demo" href="https://github.com/orangelion40350/valmorta/releases/download/demo/Valmorta-Demo.zip">Scarica la demo</a>
       <p class="nota">File zip da 1,5 GB</p>
+      <div class="telefono" id="telefono" hidden>
+        <p>Sei dal telefono? La demo gira su un PC Windows.</p>
+        <button class="bottone vuoto" id="alPc" type="button">Manda il link al tuo PC</button>
+        <p class="nota" id="statoPc" role="status"></p>
+      </div>
     </article>
     <article class="cornice completo" data-sorge="1">
       <h3>Gioco completo</h3>
