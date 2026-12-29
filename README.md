@@ -4,7 +4,7 @@
 
 Ogni rintocco tiene lontani i morti per una notte. E cancella un nome.
 
-Gioco dark fantasy per Windows, in italiano: una storia in cinque atti e un mondo libero da costruire, da solo, in LAN o con un server tuo.
+Gioco dark fantasy per Windows, in italiano: una storia in cinque atti e un mondo libero da costruire, da solo o in LAN fino a quattro.
 
 - **[Scarica la demo gratis](https://github.com/orangelion40350/valmorta/releases/tag/demo)**: tutto il primo atto, zip da 1,3 GB, non si installa
 - **[Sito e trailer](https://orangelion40350.github.io/valmorta/)**
