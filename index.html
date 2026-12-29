@@ -2,6 +2,8 @@
 <html lang="it" class="senza-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valmorta: La Campana dei Senza Nome, demo gratis per Windows</title>
 <meta name="description" content="Valmorta è un gioco dark fantasy per Windows: una storia in cinque atti e un mondo libero da costruire, da solo o in LAN fino a quattro.">
@@ -42,8 +44,8 @@
 <main id="contenuto">
 <section class="apertura" id="inizio">
   <picture>
-    <source media="(max-width:700px)" srcset="media/cattedrale-telefono.jpg">
-    <img fetchpriority="high" src="media/cattedrale.jpg" width="1920" height="1080" alt="Un cavaliere di spalle davanti a una cattedrale in rovina, illuminata dall'interno, nella nebbia">
+    <source media="(max-width:700px)" srcset="media/cattedrale-telefono.webp">
+    <img fetchpriority="high" src="media/cattedrale.webp" width="1920" height="1080" alt="Un cavaliere di spalle davanti a una cattedrale in rovina, illuminata dall'interno, nella nebbia">
   </picture>
   <div class="nebbia"></div>
   <div class="nebbia vicina"></div>
@@ -64,15 +66,16 @@
 <section class="fascia trailer" id="trailer">
   <h2 data-sorge>Il trailer</h2>
   <div class="cornice" data-sorge="1">
-  <video controls playsinline preload="none" poster="media/campana.jpg" width="1920" height="1080">
+  <video controls playsinline preload="none" poster="media/campana.webp" width="1920" height="1080">
     <source src="media/trailer.mp4" type="video/mp4">
     Il tuo browser non riproduce il video: <a href="media/trailer.mp4">aprilo da qui</a>.
   </video>
   </div>
+  <p class="nota errore" id="statoTrailer" role="status"></p>
 </section>
 
 <section class="storia" id="storia">
-  <div class="scena"><img src="media/tavola.jpg" width="1920" height="1080" loading="lazy" alt="Mara e il cavaliere seduti uno di fronte all'altra a una tavola apparecchiata per due"></div>
+  <div class="scena"><img src="media/tavola.webp" width="1920" height="1080" loading="lazy" alt="Mara e il cavaliere seduti uno di fronte all'altra a una tavola apparecchiata per due"></div>
   <div class="fascia">
     <h2 data-sorge>Una tavola apparecchiata per due</h2>
     <div class="colonne" data-sorge="1">
@@ -85,7 +88,7 @@
 <div class="separa" aria-hidden="true"><svg><use href="#campana"/></svg></div>
 
 <section class="fascia drago">
-  <div class="cornice" data-sorge><img src="media/amici.jpg" width="1000" height="1250" loading="lazy" alt="Più cavalieri in sella allo stesso drago in volo sopra la neve"></div>
+  <div class="cornice" data-sorge><img src="media/amici.webp" width="1000" height="1250" loading="lazy" alt="Più cavalieri in sella allo stesso drago in volo sopra la neve"></div>
   <div data-sorge="1">
     <h2>Il drago porta anche i tuoi amici</h2>
     <p>In LAN giocate fino a quattro, e sul drago c'è posto per tutti. I server per giocare ognuno da casa sua: coming soon.</p>
@@ -103,11 +106,11 @@
     <p class="guida" data-sorge="1">Nessuna trama e nessun confine. Ogni mondo è diverso e resta tuo.</p>
   </div>
   <div class="quadri">
-    <figure data-sorge="0"><img src="media/casa.jpg" width="1000" height="1250" loading="lazy" alt="Una casa di legno costruita dal giocatore"><figcaption><b>Costruisci</b> Dalla prima capanna al tuo villaggio.</figcaption></figure>
-    <figure data-sorge="1"><img src="media/grotta.jpg" width="1000" height="1250" loading="lazy" alt="Tre cavalieri con una torcia in una grotta"><figcaption><b>Scendi nelle grotte</b> Porta una torcia, e qualcuno.</figcaption></figure>
-    <figure data-sorge="2"><img src="media/cavallo.jpg" width="1000" height="1250" loading="lazy" alt="Un cavaliere al galoppo su un cavallo baio"><figcaption><b>Doma un cavallo</b> Oppure compralo in un villaggio.</figcaption></figure>
-    <figure data-sorge="3"><img src="media/mare.jpg" width="1000" height="1250" loading="lazy" alt="Un pesce sopra una barriera di coralli"><figcaption><b>Nuota</b> Coralli, pesci e squali sotto il pelo dell'acqua.</figcaption></figure>
-    <figure data-sorge="4"><img src="media/lupi.jpg" width="1000" height="1250" loading="lazy" alt="Un branco di lupi in un prato"><figcaption><b>Caccia, o scappa</b> I lupi si muovono in branco.</figcaption></figure>
+    <figure data-sorge="0"><img src="media/casa.webp" width="800" height="1000" loading="lazy" alt="Una casa di legno costruita dal giocatore"><figcaption><b>Costruisci</b> Dalla prima capanna al tuo villaggio.</figcaption></figure>
+    <figure data-sorge="1"><img src="media/grotta.webp" width="800" height="1000" loading="lazy" alt="Tre cavalieri con una torcia in una grotta"><figcaption><b>Scendi nelle grotte</b> Porta una torcia, e qualcuno.</figcaption></figure>
+    <figure data-sorge="2"><img src="media/cavallo.webp" width="800" height="1000" loading="lazy" alt="Un cavaliere al galoppo su un cavallo baio"><figcaption><b>Doma un cavallo</b> Oppure compralo in un villaggio.</figcaption></figure>
+    <figure data-sorge="3"><img src="media/mare.webp" width="800" height="1000" loading="lazy" alt="Un pesce sopra una barriera di coralli"><figcaption><b>Nuota</b> Coralli, pesci e squali sotto il pelo dell'acqua.</figcaption></figure>
+    <figure data-sorge="4"><img src="media/lupi.webp" width="800" height="1000" loading="lazy" alt="Un branco di lupi in un prato"><figcaption><b>Caccia, o scappa</b> I lupi si muovono in branco.</figcaption></figure>
   </div>
   <p class="fascia coda">E poi taverne, castelli, fazioni in guerra e un personaggio tutto tuo, dalla barba al mantello.</p>
 </section>
@@ -125,7 +128,7 @@
         <li>Da solo o in LAN fino a quattro (server: coming soon)</li>
         <li>I progressi restano validi nel gioco completo</li>
       </ul>
-      <a class="bottone" id="demo" href="#scarica">Scarica la demo</a>
+      <a class="bottone" id="demo" href="https://github.com/orangelion40350/valmorta/releases/download/demo/Valmorta-Demo.zip">Scarica la demo</a>
       <p class="nota">File zip da 1,5 GB</p>
     </article>
     <article class="cornice completo" data-sorge="1">
@@ -136,8 +139,8 @@
         <li>Free World, da solo o in LAN fino a quattro</li>
         <li>Gli atti dal secondo al quinto, in arrivo con gli aggiornamenti e già compresi nel prezzo</li>
       </ul>
-      <a class="bottone" id="compra" href="#scarica">Compra Valmorta</a>
-      <p class="nota" id="statoCompra"></p>
+      <a class="bottone" id="compra" aria-disabled="true">Acquisto non ancora aperto</a>
+      <p class="nota" id="statoCompra">Intanto puoi provare la demo.</p>
     </article>
   </div>
   <div class="invita" data-sorge>
@@ -159,14 +162,14 @@
 </main>
 
 <footer>
-  <img src="media/campana-stretta.jpg" width="1920" height="620" loading="lazy" alt="">
+  <img src="media/campana-stretta.webp" width="1920" height="620" loading="lazy" alt="">
   <div class="fascia">
-    <p class="marchio">Valmorta</p>
-    <p>OrangeLion40350 Dev, 2026</p>
+    <p><a class="marchio" href="#inizio">Valmorta</a></p>
+    <p>© <span id="anno">2026</span> OrangeLion40350 Dev</p>
     <p><a href="https://www.tiktok.com/@valmorte0" rel="me">TikTok</a></p>
     <p><a href="stampa.html">Per chi ne parla</a></p>
     <p><a href="LICENZE.txt">Licenze e ringraziamenti</a></p>
-    <p>Questo sito non usa cookie e non raccoglie dati.</p>
+    <p><a href="privacy.html">Privacy: niente cookie, niente statistiche</a></p>
   </div>
 </footer>
 

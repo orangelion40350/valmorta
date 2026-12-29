@@ -3,13 +3,15 @@
   demo.href = SITO.demo;
   if (SITO.negozio) {
     compra.href = SITO.negozio;
+    compra.removeAttribute("aria-disabled");
+    compra.textContent = "Compra Valmorta";
     stato.textContent = "Il pagamento avviene sul sito del negozio.";
-  } else {
-    compra.removeAttribute("href");
-    compra.setAttribute("aria-disabled", "true");
-    compra.textContent = "Acquisto non ancora aperto";
-    stato.textContent = "Intanto puoi provare la demo.";
   }
+  const anno = new Date().getFullYear();
+  if (anno > 2026) document.getElementById("anno").textContent = "2026-" + anno;
+  document.querySelector(".trailer source").addEventListener("error", () => {
+    document.getElementById("statoTrailer").textContent = "Il trailer non si carica. Controlla la connessione e ricarica la pagina.";
+  });
 }
 
 {
@@ -94,7 +96,7 @@
       if (navigator.share) await navigator.share(dati);
       else { await navigator.clipboard.writeText(dati.text + " " + dati.url); esito.textContent = "Link copiato: incollalo nella chat dei tuoi amici."; }
     } catch (e) {
-      if (e.name !== "AbortError") esito.textContent = dati.url;
+      if (e.name !== "AbortError") esito.textContent = "Il link non si è copiato. Eccolo: " + dati.url;
     }
   });
 }
